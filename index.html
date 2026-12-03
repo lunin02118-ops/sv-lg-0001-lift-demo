@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SV.LG.0001 — Анимация механизма подъёма-опускания шторы</title>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: #0f1722; color: #e8eef5; display: flex; flex-direction: column; align-items: center;
+      min-height: 100vh; padding: 24px 16px 40px; box-sizing: border-box;
+    }
+    .wrap { width: 100%; max-width: 1120px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+    h1 { margin: 0; font-size: 22px; font-weight: 600; color: #f5f9ff; }
+    .tag { font-size: 13px; color: #8ec5ff; background: #1a2c42; border: 1px solid #2c4c70; border-radius: 999px; padding: 4px 12px; }
+    .player-card {
+      background: #162130; border: 1px solid #263950; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 18px 48px rgba(0,0,0,0.45);
+    }
+    video { width: 100%; display: block; background: #fff; aspect-ratio: 16 / 9; }
+    .bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 12px 16px; border-top: 1px solid #24364c; background: #131d2a;
+    }
+    .speeds { display: flex; gap: 6px; align-items: center; font-size: 13px; color: #9eb3c9; }
+    button, a.btn {
+      background: #1f3248; color: #e8eef5; border: 1px solid #324e6e; border-radius: 8px;
+      padding: 6px 12px; font-size: 13px; cursor: pointer; text-decoration: none; transition: 0.15s;
+    }
+    button:hover, a.btn:hover, button.active { background: #2c67a8; border-color: #5ca2ef; color: #fff; }
+    .specs {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 18px;
+    }
+    .spec {
+      background: #162130; border: 1px solid #24364c; border-radius: 10px; padding: 12px 14px;
+    }
+    .spec .k { font-size: 12px; color: #8ba3bd; text-transform: uppercase; letter-spacing: 0.04em; }
+    .spec .v { font-size: 16px; font-weight: 600; margin-top: 4px; color: #f2f7fd; }
+    details { margin-top: 18px; background: #162130; border: 1px solid #24364c; border-radius: 10px; padding: 12px 16px; }
+    summary { cursor: pointer; font-weight: 600; color: #9fd0ff; }
+    details img { width: 100%; border-radius: 8px; margin-top: 12px; display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>SV.LG.0001 — Механизм подъёма-опускания шторы</h1>
+      <span class="tag">SOLIDWORKS 2025 · Живая кинематика · 1600×900 H.264</span>
+    </header>
+    <div class="player-card">
+      <video id="vid" controls autoplay loop muted playsinline preload="auto" poster="storyboard.png">
+        <source src="sv_lg_0001_lift.mp4" type="video/mp4">
+        Ваш браузер не поддерживает HTML5-видео. <a href="sv_lg_0001_lift.mp4">Скачать MP4</a>.
+      </video>
+      <div class="bar">
+        <div class="speeds">
+          <span>Скорость:</span>
+          <button onclick="setRate(0.5, this)">0.5×</button>
+          <button class="active" onclick="setRate(1.0, this)">1×</button>
+          <button onclick="setRate(1.5, this)">1.5×</button>
+          <button onclick="setRate(2.0, this)">2×</button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a class="btn" href="sv_lg_0001_lift.mp4" download>Скачать MP4 (13,6 МБ)</a>
+          <a class="btn" href="sv_lg_0001_lift.gif" download>Скачать GIF (3,1 МБ)</a>
+        </div>
+      </div>
+    </div>
+    <div class="specs">
+      <div class="spec"><div class="k">Ход подъёмной шторы</div><div class="v">0 → 508 мм (Y = 906,2…1414,0)</div></div>
+      <div class="spec"><div class="k">Противовесы (2×)</div><div class="v">Противоход 1:1 (−508 мм)</div></div>
+      <div class="spec"><div class="k">Шкивы БЛ-01.00 (Ø40)</div><div class="v">1379° (3,83 оборота)</div></div>
+      <div class="spec"><div class="k">Контроль сборки</div><div class="v">0 ошибок · 0 коллизий</div></div>
+    </div>
+    <details>
+      <summary>Показать GIF-версию и раскадровку (если видео не воспроизводится)</summary>
+      <img src="sv_lg_0001_lift.gif" alt="GIF-анимация SV.LG.0001">
+      <img src="storyboard.png" alt="Раскадровка SV.LG.0001">
+    </details>
+  </div>
+  <script>
+    const v = document.getElementById('vid');
+    function setRate(r, btn) {
+      v.playbackRate = r;
+      document.querySelectorAll('.speeds button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
